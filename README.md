@@ -2,7 +2,8 @@
 
 Interaktiver Altersvorsorgedepot-Rechner (AVD) 2027 mit Entscheidungsbaum. Inklusive Zulagen, Steuern und Vergleich mit dem ETF-Depot. Läuft komplett lokal im Browser.
 
-👉 **Live-Version: [saurmart.github.io/altersvorsorgedepot-rechner](https://saurmart.github.io/altersvorsorgedepot-rechner/)**
+👉 **Live-Version: [saurmart.github.io/altersvorsorgedepot-rechner](https://saurmart.github.io/altersvorsorgedepot-rechner/)**  
+🇬🇧 **English version: [saurmart.github.io/altersvorsorgedepot-rechner/en.html](https://saurmart.github.io/altersvorsorgedepot-rechner/en.html)**
 
 ![Vorschau: Fragen, Ergebnis, Verlauf und Expertenmodus](docs/vorschau.png)
 
@@ -39,12 +40,14 @@ Interaktiver Altersvorsorgedepot-Rechner (AVD) 2027 mit Entscheidungsbaum. Inklu
 - Export als PDF und Excel, Eingaben speichern und laden
 - FAQ und Regeln mit Quellen, dazu Videos von Finanztip, Finanzfluss und ZDF
 - Hell- und Dunkelmodus (folgt dem Gerät), für Handy und Desktop
+- Deutsch und Englisch (Umschalter oben rechts; ohne gespeicherte Wahl richtet sich die Sprache nach dem Browser)
 
 ## Datenschutz
 
 - Alle Berechnungen laufen im Browser. Die App schickt keine Eingaben an einen Server.
 - Eingaben werden nur lokal im Browser gespeichert. Mit „Gespeicherte Eingaben löschen“ ganz unten auf der Seite lässt sich das jederzeit entfernen.
-- Kein Tracking, keine Cookies, keine Schriften von Drittanbietern.
+- Keine Cookies, keine Werbung, keine Schriften von Drittanbietern.
+- Die Live-Version zählt anonym die Aufrufe mit [GoatCounter](https://www.goatcounter.com) (Open Source): ohne Cookies und ohne gespeicherte IP-Adressen, nur grobe Angaben wie Land, Browser und Gerätetyp. Abschalten lässt sich das in `index.html` und `en.html` über die Zeile `window.AVD_GOATCOUNTER` (leer = keine Zählung).
 - Nur beim PDF- oder Excel-Export werden einmalig Bibliotheken von `cdnjs.cloudflare.com` geladen (jsPDF, SheetJS). Dabei werden keine Eingaben übertragen.
 - GitHub Pages verarbeitet technisch die Zugriffe auf die Seite (z. B. IP-Adressen in Server-Logs), nicht aber deine Eingaben.
 
@@ -61,7 +64,8 @@ Kein Build-Schritt, keine Installation: `index.html` herunterladen und im Browse
 ## Projektstruktur
 
 ```
-index.html   die komplette App (HTML, CSS und JavaScript in einer Datei)
+index.html   die komplette App auf Deutsch (HTML, CSS und JavaScript in einer Datei)
+en.html      dieselbe App auf Englisch
 docs/        Screenshots für dieses README
 README.md    diese Beschreibung
 LICENSE      MIT-Lizenz
