@@ -1,66 +1,72 @@
 # AVD-Rechner 2027
 
-Interaktiver Entscheidungsbaum und Rechner für das neue **Altersvorsorgedepot (AVD)**, das ab dem 1. Januar 2027 die Riester-Rente ablöst.
+Interaktiver Altersvorsorgedepot-Rechner (AVD) 2027 mit Entscheidungsbaum. Inklusive Zulagen, Steuern und Vergleich mit dem ETF-Depot. Läuft komplett lokal im Browser.
 
-Live-Version: https://saurmart.github.io/altersvorsorgedepot-rechner/
+👉 **Live-Version: [saurmart.github.io/altersvorsorgedepot-rechner](https://saurmart.github.io/altersvorsorgedepot-rechner/)**
 
-Die App beantwortet zwei Fragen:
+![Vorschau: Fragen, Ergebnis, Verlauf und Expertenmodus](docs/vorschau.png)
 
-1. **Passt das AVD zu mir?** Acht kurze Fragen (Entscheidungsbaum)
-2. **Was bringt es mir in Euro?** Rechner mit Zulagen, Steuern, Krankenversicherung und Auszahlung
+> **Stand der Zahlen: Dezember 2026.** Steuertarif 2026 (§ 32a EStG), Förderregeln nach dem Altersvorsorgereformgesetz. Keine Steuer- oder Anlageberatung.
 
-> **Stand der Zahlen: Dezember 2026.** Steuertarif 2026 (§ 32a EStG), Förderregeln nach dem Altersvorsorgereformgesetz.
+## So funktioniert's
+
+| 1 · Fragen | 2 · Ergebnis | Verlauf | Expertenmodus |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/01-fragen.png" width="200" alt="Entscheidungsbaum mit acht Fragen"> | <img src="docs/02-ergebnis.png" width="200" alt="Ergebnis: AVD-Wert netto und Faustregel"> | <img src="docs/03-verlauf.png" width="200" alt="Grafik: eingezahlt, Zuschuss vom Staat, Gewinn"> | <img src="docs/04-experte.png" width="200" alt="Expertenmodus mit ETF-Vergleich"> |
+| Passt das AVD überhaupt zu dir? | Was bringt es dir in Euro? | Woher kommt das Geld? | AVD gegen ETF-Depot |
+
+1. **Fragen:** Acht kurze Fragen klären, ob das AVD für dich in Frage kommt. Die Antworten füllen den Rechner vor.
+2. **Rechner:** In wenigen Schritten siehst du, was zu Rentenbeginn im AVD liegt, wie hoch die Monatsrate ist und wie viel vom Staat kommt.
 
 ## Funktionen
 
-- **Einfacher Modus:** nur das AVD, in vier Schritten
-- **Expertenmodus:** zusätzlich Vergleich mit einem normalen ETF-Depot, „Beste Wahl“ und Aufteilung auf Töpfe, bestehendes Depot, steigende Sparrate, Einmalbetrag, Sparerpauschbetrag, Stresstest (Monte Carlo) und Zukunftsszenario
-- Grund- und Kinderzulage, Berufseinsteigerbonus, Günstigerprüfung, geplante Kinder
-- Steuersätze heute und im Alter automatisch aus Einkommen und Rente
-- Grafiken zum Verlauf (eingezahlt, Zuschuss vom Staat, Gewinn)
-- Export als PDF und Excel, Speichern und Laden der Eingaben als JSON
-- FAQ und Regeln mit Quellenangaben
-- Hell- und Dunkelmodus (folgt der Geräteeinstellung), für Handy und Desktop gebaut
+**Einfacher Modus** (nur das AVD)
+- Grund- und Kinderzulage, Berufseinsteigerbonus, geplante Kinder
+- Steuern heute und im Alter, automatisch aus Einkommen und Rente berechnet
+- Krankenversicherung im Alter (pflichtversichert oder freiwillig)
+- Auszahlplan bis 85 oder länger
+- Grafik: eingezahlt, Zuschuss vom Staat, Gewinn
+- Faustregel: Bis 150 € im Monat fast immer sinnvoll, alles darüber ist eine Wette
 
-## Benutzung
+**Expertenmodus** (zusätzlich)
+- Vergleich mit einem normalen ETF-Depot
+- „Beste Wahl“ und Aufteilung der Sparrate auf AVD und ETF-Depot
+- Bestehendes Depot, gesamte Sparrate, steigende Sparrate
+- Einmalbetrag zu Rentenbeginn (bis 30 %), Sparerpauschbetrag, Kirchensteuer
+- Stresstest mit 500 Börsenverläufen und Zukunftsszenario (höhere Steuern und Kassenbeiträge)
 
-Es gibt keinen Build-Schritt und keine Abhängigkeiten, die man installieren muss. `index.html` im Browser öffnen, fertig.
-
-### Als Webseite veröffentlichen (GitHub Pages)
-
-1. Repository auf GitHub anlegen und alle Dateien hochladen
-2. **Settings → Pages → Build and deployment**
-3. Source: **Deploy from a branch**, Branch: `main`, Ordner: `/ (root)`, speichern
-4. Nach ein bis zwei Minuten ist die App erreichbar unter `https://<dein-benutzername>.github.io/<repo-name>/`
+**Außerdem**
+- Export als PDF und Excel, Eingaben speichern und laden
+- FAQ und Regeln mit Quellen, dazu Videos von Finanztip, Finanzfluss und ZDF
+- Hell- und Dunkelmodus (folgt dem Gerät), für Handy und Desktop
 
 ## Datenschutz
 
 - Alle Berechnungen laufen im Browser. Die App schickt keine Eingaben an einen Server.
-- Eingaben werden nur lokal im Browser gespeichert (`localStorage`). Mit „Gespeicherte Eingaben löschen“ ganz unten auf der Seite lässt sich das jederzeit entfernen.
-- Kein Tracking, keine Cookies, keine eingebundenen Schriften von Drittanbietern.
-- Nur beim PDF- oder Excel-Export werden einmalig Bibliotheken von `cdnjs.cloudflare.com` geladen (jsPDF, jspdf-autotable, SheetJS). Dabei werden keine Eingaben übertragen.
-- Beim Hosting über GitHub Pages verarbeitet GitHub technisch die Zugriffe (z. B. IP-Adressen in Server-Logs). Das betrifft das Ausliefern der Seite, nicht die Eingaben.
+- Eingaben werden nur lokal im Browser gespeichert. Mit „Gespeicherte Eingaben löschen“ ganz unten auf der Seite lässt sich das jederzeit entfernen.
+- Kein Tracking, keine Cookies, keine Schriften von Drittanbietern.
+- Nur beim PDF- oder Excel-Export werden einmalig Bibliotheken von `cdnjs.cloudflare.com` geladen (jsPDF, SheetJS). Dabei werden keine Eingaben übertragen.
+- GitHub Pages verarbeitet technisch die Zugriffe auf die Seite (z. B. IP-Adressen in Server-Logs), nicht aber deine Eingaben.
 
-## Wichtige Hinweise
+## Selbst nutzen
 
-- **Keine Steuer- oder Anlageberatung.** Der Rechner ist eine Modellrechnung mit vereinfachenden Annahmen (konstante Rendite, Steuertarif von heute, Inflation pauschal 2 % bei der Steuer im Alter). Einzelheiten stehen in der App unter „Regeln → Was der Rechner vereinfacht“.
-- Einige Details des AVD hängen von den späteren Bedingungen der Anbieter ab (z. B. Teilentnahmen). Anbieterkosten sind teilweise Annahmen.
-- Steuerwerte und Förderregeln ändern sich. Vor Nutzung den Stand oben prüfen.
+Kein Build-Schritt, keine Installation: `index.html` herunterladen und im Browser öffnen.
 
-## Impressum
+## Hinweise
 
-Wer die Seite in Deutschland öffentlich und nicht rein privat anbietet, braucht unter Umständen ein Impressum (§ 5 DDG). Dafür liegt die Vorlage `IMPRESSUM.md` bei. Ob eine Pflicht besteht, im Zweifel rechtlich prüfen lassen.
+- Der Rechner ist eine **Modellrechnung** mit vereinfachten Annahmen (konstante Rendite, Steuertarif von heute, 2 % Inflation bei der Steuer im Alter). Details in der App unter „Regeln → Was der Rechner vereinfacht“.
+- Manche Details hängen von den Bedingungen der Anbieter ab, zum Beispiel Teilentnahmen. Die Kosten der Anbieter sind teilweise Annahmen.
+- Steuerwerte und Förderregeln ändern sich. Den Stand oben beachten.
 
 ## Projektstruktur
 
 ```
-index.html     die komplette App (HTML, CSS und JavaScript in einer Datei)
-README.md      diese Beschreibung
-LICENSE        MIT-Lizenz
-IMPRESSUM.md   Vorlage, nur bei Bedarf ausfüllen
-.nojekyll      sorgt dafür, dass GitHub Pages die Datei unverändert ausliefert
+index.html   die komplette App (HTML, CSS und JavaScript in einer Datei)
+docs/        Screenshots für dieses README
+README.md    diese Beschreibung
+LICENSE      MIT-Lizenz
 ```
 
 ## Lizenz
 
-[MIT](LICENSE). Made with ♥ by Matze.
+[MIT](LICENSE) · Made with ❤️ by Matze
