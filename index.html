@@ -1118,6 +1118,14 @@ body.pvlock{overflow:hidden}
 </style>
 <style>.phase{max-width:880px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,var(--pn));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--ln));display:grid;gap:4px}.phase .phn{justify-self:start;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);padding:3px 8px;border-radius:6px}.phase b{font:700 18px/1.25 "Inter Tight",system-ui,sans-serif;margin-top:4px}.phase p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}</style>
 <style>body.simple .chips button[data-v="best"],body.simple #bwhy{display:none!important}</style>
+<style>
+body:not(.simple) #rechner{--acc:light-dark(#7c3aed,#8b5cf6)}
+body:not(.simple) #rechner .modesw{background:color-mix(in srgb,var(--acc) 6%,var(--pn))}
+.modesw .seg2 button[data-md="0"][aria-pressed=true]{background:light-dark(#2563eb,#4d8bf5)}
+.modesw .seg2 button[data-md="1"][aria-pressed=true]{background:light-dark(#7c3aed,#8b5cf6);color:#fff}
+.modesw .seg2 button[data-md="1"]:not([aria-pressed=true]) b{color:light-dark(#7c3aed,#c4b5fd)}
+.modesw .seg2 button[data-md="0"]:not([aria-pressed=true]) b{color:light-dark(#2563eb,#93b4f8)}
+</style>
 <script>
 (()=>{
 const MODE=document.documentElement.dataset.variant;
@@ -1209,7 +1217,7 @@ if(MODE==='b'){
   Q('#rechner').scrollIntoView({behavior:'smooth',block:'start'});
  }
  /* einfache Ansicht: Felder und Karten, die nur im Expertenmodus erscheinen */
- const XID=['einm','dyn','gsteig','gint','kist','spb'];
+ const XID=['einm','dyn','gsteig','gint','kist','spb','ketf'];
  XID.forEach(id=>{const e=$(id);if(!e)return;const w=e.closest('label')||e.closest('.full');if(w)w.classList.add('xonly');QA(`.chips[data-for="${id}"]`).forEach(c=>c.classList.add('xonly'))});
  [$('bwhy')].forEach(e=>e&&e.classList.add('xonly'));
  QA('.chips button[data-v="best"]').forEach(b=>b.classList.add('xonly'));
@@ -1224,7 +1232,7 @@ if(MODE==='b'){
   if(o&&LAST){const e=Math.round(LAST.paid),z=Math.round((LAST.zs||0)+(LAST.sa||0)),eu=v=>v.toLocaleString('de-DE')+' €';$('ssv').textContent=txt('ravd');$('sst').innerHTML=`Das sind etwa <b>${txt('rmon')}</b> im Monat (${txt('rmonl').replace('Monatlich ','')}). Selbst eingezahlt hast du <b>${eu(e)}</b>, vom Staat kommen <b>${eu(z)}</b> an Zulagen und Steuererstattung, der Rest ist Gewinn.`}}
  function setMode(x,init){XP=x;try{localStorage.setItem('avdXP',x?'1':'0')}catch(e){}document.body.classList.toggle('simple',!x);{const h=Q('#rechner h2');if(h){h.dataset.t=h.dataset.t||h.textContent;h.textContent=x?h.dataset.t:'Rechner: Was bringt dir das AVD?'}}STEPS=x?SX:SS;QA('button',md).forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===(x?'1':'0')));
   $('mdtx').textContent=x?'Alle Funktionen: bestehendes Depot und Sparrate, Vergleich mit dem ETF-Depot, beste Aufteilung, Stresstest, Zukunftsszenario, Einmalbetrag und mehr.':'Nur das Wichtigste zum AVD. Mehr Funktionen und den Vergleich mit dem ETF-Depot gibt es im Expertenmodus.';
-  if(!x){const set=(id,v)=>{const e=$(id);if(e)e.value=v};set('gesamt',0);set('bestand',0);set('dyn',0);set('einm',0);set('spb','0');set('gsteig',0);set('kist','0');['scon','stress'].forEach(id=>{const e=$(id);if(e)e.checked=false});if(cur==='auf')showTab('ueb');if(!init)form.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(!x){const set=(id,v)=>{const e=$(id);if(e)e.value=v};set('gesamt',0);set('bestand',0);set('dyn',0);set('einm',0);set('spb','0');set('gsteig',0);set('kist','0');set('ketf',0.2);['scon','stress'].forEach(id=>{const e=$(id);if(e)e.checked=false});if(cur==='auf')showTab('ueb');if(!init)form.dispatchEvent(new Event('input',{bubbles:true}))}
   const wasLast=step===(x?SS:SX).length-1;renderSteps();go(init?0:(wasLast?STEPS.length-1:0));upd()}
  md.addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b&&(b.dataset.md==='1')!==XP)setMode(b.dataset.md==='1')});
  st.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)go(+b.dataset.st)});
