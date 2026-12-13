@@ -3,7 +3,6 @@
 Interaktiver Altersvorsorgedepot-Rechner (AVD) 2027 mit Entscheidungsbaum. Inklusive Zulagen, Steuern und Vergleich mit dem ETF-Depot. Läuft komplett lokal im Browser.
 
 👉 **Live-Version: [saurmart.github.io/altersvorsorgedepot-rechner](https://saurmart.github.io/altersvorsorgedepot-rechner/)**  
-🇬🇧 **English version: [saurmart.github.io/altersvorsorgedepot-rechner/en.html](https://saurmart.github.io/altersvorsorgedepot-rechner/en.html)**
 
 ![Vorschau: Fragen, Ergebnis, Verlauf und Expertenmodus](docs/vorschau.png)
 
