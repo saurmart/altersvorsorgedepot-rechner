@@ -1,8 +1,16 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-wortmarke-dunkel.png">
+    <img src="docs/logo-wortmarke.png" alt="AVD-Rechner Logo" width="440">
+  </picture>
+</p>
+
 # AVD-Rechner 2027
 
 Interaktiver Altersvorsorgedepot-Rechner (AVD) 2027 mit Entscheidungsbaum. Inklusive Zulagen, Steuern und Vergleich mit dem ETF-Depot. Läuft komplett lokal im Browser.
 
 👉 **Live-Version: [saurmart.github.io/altersvorsorgedepot-rechner](https://saurmart.github.io/altersvorsorgedepot-rechner/)**  
+🇬🇧 **English version: [saurmart.github.io/altersvorsorgedepot-rechner/en.html](https://saurmart.github.io/altersvorsorgedepot-rechner/en.html)**
 
 ![Vorschau: Fragen, Ergebnis, Verlauf und Expertenmodus](docs/vorschau.png)
 
@@ -65,7 +73,7 @@ Kein Build-Schritt, keine Installation: `index.html` herunterladen und im Browse
 ```
 index.html   die komplette App auf Deutsch (HTML, CSS und JavaScript in einer Datei)
 en.html      dieselbe App auf Englisch
-docs/        Screenshots für dieses README
+docs/        Screenshots und Logo (SVG und PNG, hell und dunkel)
 README.md    diese Beschreibung
 LICENSE      MIT-Lizenz
 ```
