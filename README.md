@@ -2,6 +2,8 @@
 
 Interaktiver Entscheidungsbaum und Rechner für das neue **Altersvorsorgedepot (AVD)**, das ab dem 1. Januar 2027 die Riester-Rente ablöst.
 
+Live-Version: https://saurmart.github.io/altersvorsorgedepot-rechner/
+
 Die App beantwortet zwei Fragen:
 
 1. **Passt das AVD zu mir?** Acht kurze Fragen (Entscheidungsbaum)
