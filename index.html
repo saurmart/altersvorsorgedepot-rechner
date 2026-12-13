@@ -188,8 +188,8 @@ input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:2px;
 .chips button[data-v=best]{border-color:var(--acc);border-style:dashed}.chips button[data-v=best] b{color:var(--acc)}
 .chips button[data-lv][aria-pressed=true]{box-shadow:none;border-width:1px}
 .chips button[data-lv="0"][aria-pressed=true]{background:light-dark(#fdeceb,#2c1716);border-color:light-dark(#f4a7a2,#7a2a25)}
-.chips button[data-lv="1"][aria-pressed=true]{background:light-dark(#f8b9b4,#5c201c);border-color:var(--acc)}
-.chips button[data-lv="2"][aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button[data-lv="1"][aria-pressed=true]{background:light-dark(#f8b9b4,#5c201c);border-color:light-dark(#e8251a,#c0392b)}
+.chips button[data-lv="2"][aria-pressed=true]{background:light-dark(#b91c1c,#991b1b);border-color:light-dark(#b91c1c,#991b1b);color:#fff}.chips button[data-lv="2"][aria-pressed=true] em,.chips button[data-lv="2"][aria-pressed=true] small{color:rgba(255,255,255,.85)}
 .chips button[data-lv="2"][aria-pressed=true] em,.chips button[data-lv="2"][aria-pressed=true] small{color:#fff}
 .chips button[data-lv="1"][aria-pressed=true] em{color:light-dark(#9f1239,#fecaca)}
 .chips button[data-lv="1"][aria-pressed=true] small{color:light-dark(#5b1b17,#fecaca)}
@@ -1117,6 +1117,7 @@ body.pvlock{overflow:hidden}
 .pvft small{color:var(--mut)}
 </style>
 <style>.phase{max-width:880px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,var(--pn));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--ln));display:grid;gap:4px}.phase .phn{justify-self:start;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);padding:3px 8px;border-radius:6px}.phase b{font:700 18px/1.25 "Inter Tight",system-ui,sans-serif;margin-top:4px}.phase p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}</style>
+<style>body.simple .chips button[data-v="best"],body.simple #bwhy{display:none!important}</style>
 <script>
 (()=>{
 const MODE=document.documentElement.dataset.variant;
@@ -1208,9 +1209,9 @@ if(MODE==='b'){
   Q('#rechner').scrollIntoView({behavior:'smooth',block:'start'});
  }
  /* einfache Ansicht: Felder und Karten, die nur im Expertenmodus erscheinen */
- const XID=['einm','dyn','gsteig','kist','spb'];
+ const XID=['einm','dyn','gsteig','gint','kist','spb'];
  XID.forEach(id=>{const e=$(id);if(!e)return;const w=e.closest('label')||e.closest('.full');if(w)w.classList.add('xonly');QA(`.chips[data-for="${id}"]`).forEach(c=>c.classList.add('xonly'))});
- [$('gint'),$('bwhy')].forEach(e=>e&&e.classList.add('xonly'));
+ [$('bwhy')].forEach(e=>e&&e.classList.add('xonly'));
  QA('.chips button[data-v="best"]').forEach(b=>b.classList.add('xonly'));
  [$('retf'),$('rbe')].forEach(e=>{const c=e&&e.closest('.read>div');if(c)c.classList.add('xonly')});
  ['rsum','best','pots','mc','scen'].forEach(id=>$(id)&&$(id).classList.add('xonly'));
